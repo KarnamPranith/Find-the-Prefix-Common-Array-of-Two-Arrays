@@ -1,0 +1,15 @@
+class Solution:
+    def findThePrefixCommonArray(self, A: List[int], B: List[int]) -> List[int]:
+        s1 = set()
+        s2 = set()
+        ans = []
+        cnt = 0
+        for i in range(len(A)):
+            s1.add(A[i])
+            s2.add(B[i])
+            if A[i] in s2:
+                cnt += 1
+            if B[i] in s1 and A[i] != B[i]:
+                cnt += 1
+            ans.append(cnt)
+        return ans
